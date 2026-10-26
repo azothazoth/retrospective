@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouBike 即時站點查詢</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f8;--panel:#fff;--text:#17212b;--muted:#647383;--line:#dbe3e8;--accent:#087f5b;--accent-soft:#e3f6ee;--warn:#a45b00;--danger:#b42318;--shadow:0 8px 28px #1d344012}
+@media(prefers-color-scheme:dark){:root{--bg:#111820;--panel:#1a2530;--text:#edf3f7;--muted:#a8b6c3;--line:#33414d;--accent:#55d6a5;--accent-soft:#173c32;--warn:#ffbd66;--danger:#ff8c82;--shadow:0 8px 28px #0003}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}.logo{width:50px;height:50px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center;font-size:27px}.title{margin:0;font-size:clamp(22px,4vw,30px);letter-spacing:.2px}.subtitle{margin:3px 0 0;color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin:14px 0}.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:10px;align-items:end}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field input,.field select{width:100%;min-height:43px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);padding:10px 12px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:10px 14px;min-height:43px;font:600 14px inherit;cursor:pointer;white-space:nowrap}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.55;cursor:wait}
+.statusline{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:14px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#8795a1;display:inline-block}.dot.ok{background:#19a56b}.dot.bad{background:var(--danger)}.dot.busy{background:var(--warn)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.metric{border:1px solid var(--line);border-radius:14px;padding:14px}.metric .k{font-size:12px;color:var(--muted)}.metric .v{font-size:27px;font-weight:750;line-height:1.25;margin-top:4px}.metric .unit{font-size:13px;font-weight:500;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.sectionhead h2{font-size:17px;margin:0}.small{font-size:12px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);padding:5px 9px}.chip.good{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+    /* YouBike 2.0 一般車：有車時顯示橘色 */
+    .chip.normal-bike {
+        color: #e87516;
+        border-color: transparent;
+        background: rgba(232,117,22,.12);
+    }.chip.warn{color:var(--warn)}
+    .distance {
+        display: inline-block;
+        margin-left: 6px;
+        color: #0d9488;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .list{display:grid;gap:9px}.station{border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.station.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.stationname{font-weight:700}.stationmeta{color:var(--muted);font-size:12px;margin-top:3px}.stationnums{display:flex;align-items:center;gap:14px}.num{text-align:center;min-width:48px}.num strong{display:block;font-size:20px}.num span{display:block;color:var(--muted);font-size:11px}.star{font-size:20px;padding:5px 8px;min-height:auto;border:0;background:transparent}.empty{padding:28px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.foot{font-size:12px;color:var(--muted);line-height:1.7}.foot a{color:var(--accent)}.notice{border-radius:12px;padding:11px 13px;font-size:13px;margin-top:12px;background:var(--bg);border:1px solid var(--line)}.notice.error{border-color:color-mix(in srgb,var(--danger) 40%,var(--line));color:var(--danger)}.notice.success{color:var(--accent)}.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.toggle input{accent-color:var(--accent)}.hide{display:none!important}
+@media(max-width:680px){.wrap{padding:15px 10px 28px}.panel{padding:14px;border-radius:15px}.toolbar{grid-template-columns:1fr 1fr}.toolbar .searchfield{grid-column:1/-1}.metrics{gap:7px}.metric{padding:11px 9px}.metric .v{font-size:23px}.station{grid-template-columns:minmax(0,1fr) auto;padding:11px 9px}.stationnums{gap:8px}.num{min-width:38px}.num strong{font-size:18px}.stationmeta{max-width:55vw}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">🚲</div>
+    <div><h1 class="title">YouBike 即時站點查詢</h1><p class="subtitle">YouBike 2.0／2.0E · 官方網站即時資料 · 本機網頁版</p></div>
+  </header>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="field searchfield"><label for="search">搜尋站點／行政區／地址</label><input id="search" type="search" placeholder="例如：石牌、北投、捷運站名" autocomplete="off"></div>
+      <div class="field"><label for="area">行政區</label><select id="area"><option value="">全部行政區</option></select></div>
+      <button class="primary" id="refreshBtn">↻ 立即更新</button>
+    </div>
+    <div class="statusline"><span class="dot" id="statusDot"></span><span id="statusText">尚未取得資料</span><span id="refreshTime"></span></div>
+    <div class="notice hide" id="message" role="status"></div>
+    <div class="metrics">
+      <div class="metric"><div class="k">一般車 YouBike 2.0</div><div class="v" id="bike2Count">— <span class="unit">台</span></div></div>
+      <div class="metric"><div class="k">電輔車 YouBike 2.0E</div><div class="v" id="bikeECount">— <span class="unit">台</span></div></div>
+      <div class="metric"><div class="k">目前可借總數</div><div class="v" id="bikeCount">— <span class="unit">台</span></div></div>
+    </div>
+    <div class="metrics" style="margin-top:9px">
+      <div class="metric"><div class="k">目前可還車位</div><div class="v" id="spaceCount">— <span class="unit">格</span></div></div>
+      <div class="metric"><div class="k">站點總車柱</div><div class="v" id="capacityCount">— <span class="unit">格</span></div></div>
+      <div class="metric"><div class="k">站點狀態</div><div class="v" id="stationStatus" style="font-size:19px">—</div></div>
+    </div>
+    <div class="statusline"><span id="selectedName">尚未選擇站點</span><span id="selectedUpdate"></span></div>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><h2>站點清單</h2><span class="small" id="resultCount">0 個站點</span></div>
+    <div class="chips" style="margin-bottom:12px">
+      <label class="toggle"><input id="favoritesOnly" type="checkbox"> 只看收藏</label>
+      <label class="toggle"><input id="availableOnly" type="checkbox"> 只看有車站點</label>
+      <label class="toggle"><input id="autoRefresh" type="checkbox" checked> 每 60 秒自動更新</label>
+    </div>
+    <div id="stationList" class="list"><div class="empty">正在準備查詢…</div></div>
+  </section>
+
+  <section class="panel foot">
+    <strong>資料與使用說明</strong><br>
+    資料來源：<a href="https://www.youbike.com.tw/region/taipei/" target="_blank" rel="noopener">YouBike 官方網站</a>即時資料介面。此版本優先讀取可提供車種明細的統一站點資料；該介面屬網站使用的非公開文件化 API，欄位或存取規則可能變更。本頁每 60 秒重新讀取一次，實際資料時間以回傳值為準。<br>
+    收藏清單儲存在這個瀏覽器的本機儲存空間，不會上傳。此版本不會在瀏覽器關閉後持續監控。
+  </section>
+</div>
+<script>
+(() => {
+  "use strict";
+  const API = "https://apis.youbike.com.tw/json/station-yb2.json";
+  const REFRESH_MS = 60_000;
+  const $ = id => document.getElementById(id);
+  const state = { stations: [], selectedId: null, loading: false, lastFetch: null, timer: null, fetchError: null };
+  const FAVORITES_KEY = "youbike-local-favorites-v1";
+  let favorites = new Set();
+  try { favorites = new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]")); } catch (_) {}
+
+  const text = (value, fallback = "") => value == null ? fallback : String(value);
+  const number = (...values) => {
+    for (const value of values) {
+      if (value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value))) return Number(value);
+    }
+    return null;
+  };
+  const normalize = row => {
+    // Supports the unified YouBike feed and common municipal feed field names.
+    const id = text(row.sno || row.station_no || row.station_id || row.station_uid).trim();
+    const name = text(row.sna || row.station_name || row.name_tw).trim();
+    if (!id || !name) return null;
+
+    const rentDetail = row.available_rent_bikes_detail || row.available_spaces_detail ||
+                       row.sbi_detail || row.rent_bikes_detail || {};
+    const bikes2 = number(
+      rentDetail.yb2, rentDetail.YB2, rentDetail.normal, rentDetail.bike,
+      row.available_rent_bikes_2, row.yb2_quantity
+    );
+    const bikesE = number(
+      rentDetail.eyb, rentDetail.EYB, rentDetail.electric, rentDetail.eBike,
+      row.available_rent_bikes_e, row.eyb_quantity
+    );
+    const totalBikes = number(
+      row.available_rent_bikes, row.available_spaces, row.sbi_quantity, row.sbi,
+      (bikes2 !== null && bikesE !== null) ? bikes2 + bikesE : null
+    );
+
+    return {
+      id, name: name.replace(/^YouBike2\\.0(?:E)?[_－-]?/i, ""),
+      area: text(row.sarea || row.area || row.sareaen || row.area_name || row.district_tw).trim(),
+      address: text(row.ar || row.address_tw || row.aren).trim(),
+      bikes: totalBikes,
+      bikes2, bikesE,
+      spaces: number(row.available_return_bikes, row.available_return_spaces, row.empty_spaces),
+      capacity: number(row.Quantity, row.quantity, row.tot, row.total, row.parking_spaces),
+      active: text(row.act, row.status, row.service_status, "1"),
+      updated: text(row.infoTime || row.mday || row.srcUpdateTime || row.updateTime || row.updated_at || row.update_time).trim(),
+      lat: number(row.latitude, row.lat),
+      lng: number(row.longitude, row.lng)
+    };
+  };
+  const isActive = s => !["0", "false", "停用"].includes(String(s.active).toLowerCase());
+  const showMessage = (msg, kind = "") => {
+    const el = $("message");
+    el.textContent = msg;
+    el.className = "notice" + (kind ? " " + kind : "");
+    el.classList.toggle("hide", !msg);
+  };
+  const setStatus = (kind, msg) => {
+    $("statusDot").className = "dot" + (kind ? " " + kind : "");
+    $("statusText").textContent = msg;
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmtTime = value => {
+    if (!value) return "";
+    // Feed timestamps often have no timezone suffix; show source text as-is.
+    return "站點資料時間：" + value;
+  };
+
+  async function refreshData(silent = false) {
+    if (state.loading) return;
+    state.loading = true;
+    $("refreshBtn").disabled = true;
+    setStatus("busy", "正在連線取得官方資料…");
+    if (!silent) showMessage("");
+    try {
+      const response = await fetch(API, { cache: "no-store", mode: "cors" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const payload = await response.json();
+      if (!Array.isArray(payload)) throw new Error("API 回傳格式不是 JSON 陣列");
+      const parsed = payload.map(normalize).filter(Boolean);
+      if (!parsed.length) throw new Error("資料格式與預期不同，沒有找到有效站點");
+      state.stations = parsed;
+      state.lastFetch = new Date();
+      state.fetchError = null;
+      populateAreas();
+      if (!state.selectedId || !state.stations.some(s => s.id === state.selectedId)) {
+        const fav = state.stations.find(s => favorites.has(s.id));
+        state.selectedId = (fav || state.stations[0]).id;
+      }
+      setStatus("ok", `資料取得成功 · ${parsed.length.toLocaleString()} 個站點`);
+      $("refreshTime").textContent = "本機查詢時間：" + state.lastFetch.toLocaleTimeString();
+      showMessage("", "");
+      renderAll();
+    } catch (err) {
+      state.fetchError = err;
+      setStatus("bad", "無法取得官方資料");
+      showMessage(
+        "讀取失敗：" + (err && err.message ? err.message : String(err)) +
+        "。請確認網路連線。此版本改用可提供 2.0／2.0E 明細的 YouBike 統一資料介面；若遇到 CORS、存取限制或 API 格式變更，請把錯誤訊息貼給我。本程式不會把錯誤當成「無車」。",
+        "error"
+      );
+      if (!state.stations.length) $("stationList").innerHTML = '<div class="empty">目前沒有可顯示的站點資料。請按「立即更新」重試。</div>';
+    } finally {
+      state.loading = false;
+      $("refreshBtn").disabled = false;
+    }
+  }
+
+  function populateAreas() {
+    const select = $("area"), previous = select.value;
+    const areas = [...new Set(state.stations.map(s => s.area).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+    select.innerHTML = '<option value="">全部行政區</option>' + areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("");
+    if (areas.includes(previous)) select.value = previous;
+  }
+  function selected() { return state.stations.find(s => s.id === state.selectedId) || null; }
+  function renderSelected() {
+    const s = selected();
+    if (!s) {
+      ["bike2Count","bikeECount","bikeCount"].forEach(id => $(id).innerHTML = '— <span class="unit">台</span>');
+      $("spaceCount").innerHTML = '— <span class="unit">格</span>';
+      $("capacityCount").innerHTML = '— <span class="unit">格</span>';
+      $("stationStatus").textContent = "—";
+      $("selectedName").textContent = "尚未選擇站點";
+      $("selectedUpdate").textContent = "";
+      return;
+    }
+    $("bike2Count").innerHTML = `${s.bikes2 == null ? "—" : s.bikes2} <span class="unit">台</span>`;
+    $("bikeECount").innerHTML = `${s.bikesE == null ? "—" : s.bikesE} <span class="unit">台</span>`;
+    $("bikeCount").innerHTML = `${s.bikes == null ? "—" : s.bikes} <span class="unit">台</span>`;
+    $("spaceCount").innerHTML = `${s.spaces == null ? "—" : s.spaces} <span class="unit">格</span>`;
+    $("capacityCount").innerHTML = `${s.capacity == null ? "—" : s.capacity} <span class="unit">格</span>`;
+    $("stationStatus").textContent = isActive(s) ? "營運中" : "暫停／異常";
+    $("selectedName").textContent = s.name + (s.area ? " · " + s.area : "");
+    $("selectedUpdate").textContent = (s.updated ? "｜" + fmtTime(s.updated) : "") + (isActive(s) ? "" : "｜站點可能暫停營運");
+  }
+  function getFiltered() {
+    const q = $("search").value.trim().toLocaleLowerCase();
+    const area = $("area").value;
+    return state.stations.filter(s => {
+      if (area && s.area !== area) return false;
+      if ($("favoritesOnly").checked && !favorites.has(s.id)) return false;
+      if ($("availableOnly").checked && !((s.bikes > 0) || (s.bikes2 > 0) || (s.bikesE > 0))) return false;
+      if (q && ![s.name,s.area,s.address,s.id].some(v=>v.toLocaleLowerCase().includes(q))) return false;
+      return true;
+    }).sort((a,b) => {
+      const af = favorites.has(a.id) ? 0 : 1, bf = favorites.has(b.id) ? 0 : 1;
+      if (af !== bf && !$("favoritesOnly").checked) return af - bf;
+      return a.name.localeCompare(b.name,"zh-Hant");
+    });
+  }
+    function getDistanceMeters(lat1, lng1, lat2, lng2) {
+        if (
+            lat1 == null || lng1 == null ||
+            lat2 == null || lng2 == null ||
+            !Number.isFinite(lat1) || !Number.isFinite(lng1) ||
+            !Number.isFinite(lat2) || !Number.isFinite(lng2) ||
+            Math.abs(lat1) > 90 || Math.abs(lat2) > 90 ||
+            Math.abs(lng1) > 180 || Math.abs(lng2) > 180
+        ) {
+            return null;
+        }
+
+        const toRad = deg => deg * Math.PI / 180;
+        const R = 6371000; // 地球平均半徑，公尺
+
+        const dLat = toRad(lat2 - lat1);
+        const dLng = toRad(lng2 - lng1);
+        const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos(toRad(lat1)) *
+            Math.cos(toRad(lat2)) *
+            Math.sin(dLng / 2) ** 2;
+
+        const safeA = Math.max(0, Math.min(1, a));
+
+        return 2 * R * Math.asin(Math.sqrt(safeA));
+    }
+
+    function formatDistance(meters) {
+        if (meters == null) return "距離未知";
+        if (meters < 1000) return `距離 ${Math.round(meters)} m`;
+        return `距離 ${(meters / 1000).toFixed(2)} km`;
+    }
+function renderList() {
+
+    const list = $("stationList");
+    const items = getFiltered();
+
+    const center = state.stations.find(
+        s => s.id === state.selectedId
+    );
+
+    if (center && center.lat != null && center.lng != null) {
+        items.sort((a, b) => {
+            // 選取站點固定第一
+            if (a.id === center.id) return -1;
+            if (b.id === center.id) return 1;
+
+            const da = getDistanceMeters(
+                center.lat, center.lng, a.lat, a.lng
+            );
+            const db = getDistanceMeters(
+                center.lat, center.lng, b.lat, b.lng
+            );
+
+            // 有座標的站點排在前面
+            if (da == null && db != null) return 1;
+            if (da != null && db == null) return -1;
+
+            // 距離相同或都沒有座標時，收藏優先
+            if (da == null && db == null) {
+                const af = favorites.has(a.id) ? 0 : 1;
+                const bf = favorites.has(b.id) ? 0 : 1;
+                return af - bf || a.name.localeCompare(b.name, "zh-Hant");
+            }
+
+            if (da !== db) return da - db;
+
+            const af = favorites.has(a.id) ? 0 : 1;
+            const bf = favorites.has(b.id) ? 0 : 1;
+            return af - bf || a.name.localeCompare(b.name, "zh-Hant");
+        });
+    }
+    $("resultCount").textContent = `${items.length.toLocaleString()} 個站點`;
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">找不到符合條件的站點。試試較短的關鍵字，或取消篩選。</div>';
+      return;
+    }
+    list.innerHTML = items.slice(0,300).map(s => {
+      const fav = favorites.has(s.id), chosen = s.id === state.selectedId;
+      return `<article class="station${chosen ? " selected" : ""}" data-id="${esc(s.id)}">
+        <div><div class="stationname">${esc(s.name)} ${!isActive(s)?'<span class="chip warn">暫停／狀態異常</span>':""}</div>
+
+        <div class="stationmeta">${esc(s.area)}${s.address ? " · " + esc(s.address) : ""}
+        ${center && center.lat != null && center.lng != null
+                      ? `<span class="distance">${formatDistance(
+                          getDistanceMeters(center.lat, center.lng, s.lat, s.lng)
+                      )}</span>`
+                      : ""}
+        </div>
+        <div class="chips" style="margin-top:7px"><span class="chip ${s.bikes > 0 ? 'good' : ''}">可借總數 ${s.bikes == null ? "—" : s.bikes} 台</span><span class="chip ${s.bikes2 > 0 ? 'normal-bike' : ''}">2.0 ${s.bikes2==null?"—":s.bikes2} 台</span><span class="chip ${s.bikesE>0?'good':''}">2.0E ${s.bikesE==null?"—":s.bikesE} 台</span><span class="chip">可還 ${s.spaces==null?"—":s.spaces} 格</span>${s.updated?`<span class="chip">更新 ${esc(s.updated)}</span>`:""}</div></div>
+        <div style="display:flex;align-items:center;gap:3px"><button class="star" data-fav="${esc(s.id)}" aria-label="${fav?'取消收藏':'加入收藏'}" title="${fav?'取消收藏':'加入收藏'}">${fav?"★":"☆"}</button><button data-select="${esc(s.id)}" ${chosen?'aria-pressed="true"':""}>${chosen?"已選擇":"查車況"}</button></div>
+      </article>`;
+    }).join("") + (items.length>300 ? `<div class="empty">目前顯示前 300 筆，請輸入關鍵字縮小搜尋範圍（共 ${items.length} 筆）。</div>` : "");
+    list.querySelectorAll("[data-select]").forEach(btn => btn.addEventListener("click", () => {
+      state.selectedId = btn.dataset.select; renderSelected(); renderList();
+      if (window.innerWidth < 680) window.scrollTo({top:0,behavior:"smooth"});
+    }));
+    list.querySelectorAll("[data-fav]").forEach(btn => btn.addEventListener("click", () => {
+      const id = btn.dataset.fav;
+      if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+      try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); } catch (_) {}
+      renderList();
+    }));
+  }
+  function renderAll() { renderSelected(); renderList(); }
+
+  $("refreshBtn").addEventListener("click", () => refreshData(false));
+  ["search","area","favoritesOnly","availableOnly"].forEach(id => $(id).addEventListener(id==="search"?"input":"change", renderList));
+  $("autoRefresh").addEventListener("change", () => {
+    if (state.timer) clearInterval(state.timer);
+    state.timer = null;
+    if ($("autoRefresh").checked) state.timer = setInterval(() => refreshData(true), REFRESH_MS);
+  });
+  state.timer = setInterval(() => { if ($("autoRefresh").checked) refreshData(true); }, REFRESH_MS);
+  refreshData(false);
+})();
+</script>
+</body>
+</html>

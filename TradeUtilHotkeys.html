@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeUtil - 熱鍵操作說明</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 45px 20px;
+    background: #F5EFE6;
+    color: #51483F;
+    font-family: "Microsoft JhengHei", "Noto Sans TC",
+                 "PingFang TC", sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #805C46;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #A28B78;
+    font-size: 14px;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFCF7;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(100, 75, 50, 0.08);
+    margin: 0 auto 25px;
+}
+
+th {
+    background: #A77C5E;
+    color: #FFF9F1;
+    padding: 15px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+td {
+    padding: 11px 18px;
+    border-bottom: 1px solid #EEE5D9;
+    font-size: 14px;
+    line-height: 1.7;
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background: #F9F3EA;
+}
+
+tbody tr:hover {
+    background: #F2E5D6;
+}
+
+.key {
+    width: 25%;
+    text-align: center;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    font-weight: bold;
+    color: #966343;
+    white-space: nowrap;
+}
+
+.key span {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #F0E3D4;
+    border: 1px solid #E5D2BE;
+    border-radius: 5px;
+}
+
+.desc {
+    color: #5D544B;
+}
+
+.note {
+    color: #A27C5E;
+    font-size: 13px;
+}
+
+.section-title {
+    margin: 30px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid #B88B69;
+    color: #805C46;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #AD9A88;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    td {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    .key {
+        width: 30%;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>TradeUtil</h1>
+<div class="subtitle">MT4 TRADING TOOL · HOTKEY REFERENCE</div>
+
+<div class="section-title">01　基本工具與快捷操作</div>
+<table>
+<thead>
+<tr><th>熱鍵</th><th>功能說明</th></tr>
+</thead>
+<tbody>
+<tr><td class="key"><span>Esc</span></td><td class="desc">操作中斷、取消選取</td></tr>
+<tr><td class="key"><span>0 ～ 9</span></td><td class="desc">對應 Tool bar 的 10 個工具（可自訂位置）</td></tr>
+<tr><td class="key"><span>C</span></td><td class="desc">連線 Tool bar 的熱鍵（連擊）<br>
+<span class="note">適用條件：Hotkey 1 = Trend line、2 = Rectangle、3 = Channel、4 = Fibo</span></td></tr>
+<tr><td class="key"><span>I</span></td><td class="desc">「切一刀」（垂線）</td></tr>
+<tr><td class="key"><span>B</span></td><td class="desc">「破價位線」（水平線段）</td></tr>
+<tr><td class="key"><span>G</span></td><td class="desc">策略覆盤時，進行時間同步</td></tr>
+<tr><td class="key"><span>W</span></td><td class="desc">標浪工具</td></tr>
+<tr><td class="key"><span>P</span></td><td class="desc">拾取物件工具</td></tr>
+<tr><td class="key"><span>X</span></td><td class="desc">快速刪除工具</td></tr>
+<tr><td class="key"><span>R</span></td><td class="desc">尺規工具</td></tr>
+</tbody>
+</table>
+
+<div class="section-title">02　複合式熱鍵與繪圖操作</div>
+<table>
+<thead>
+<tr><th>熱鍵</th><th>功能說明</th></tr>
+</thead>
+<tbody>
+<tr><td class="key"><span>Q</span></td><td class="desc">
+破價位線：切換破價位類型<br>
+標浪工具：切換 12345 ⇄ abc
+</td></tr>
+<tr><td class="key"><span>Y</span></td><td class="desc">
+破價位線：線寬切換<br>
+標浪工具：級別切換
+</td></tr>
+<tr><td class="key"><span>F</span></td><td class="desc">K 棒複製：鏡射</td></tr>
+<tr><td class="key"><span>M</span></td><td class="desc">K 棒複製：水平翻轉</td></tr>
+<tr><td class="key"><span>H</span></td><td class="desc">隱藏分報比物件</td></tr>
+<tr><td class="key"><span>TAP</span></td><td class="desc">選取物件變水平（Price2 = Price1）</td></tr>
+<tr><td class="key"><span>[</span></td><td class="desc">Point2 左移一單位</td></tr>
+<tr><td class="key"><span>]</span></td><td class="desc">Point2 右移一單位</td></tr>
+<tr><td class="key"><span>Ctrl + [</span></td><td class="desc">Point1 左移一單位</td></tr>
+<tr><td class="key"><span>Ctrl + ]</span></td><td class="desc">Point1 右移一單位</td></tr>
+</tbody>
+</table>
+
+<div class="section-title">03　風報比與快速覆盤</div>
+<table>
+<thead>
+<tr><th>熱鍵</th><th>功能說明</th></tr>
+</thead>
+<tbody>
+<tr><td class="key"><span>N</span></td><td class="desc">導航至下一個 NG 風報比物件（快速覆盤用）</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + X</span></td><td class="desc">導航至錯誤的風報比物件</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + E</span></td><td class="desc">導航至最後一筆風報比物件</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + F</span></td><td class="desc">導航至第一筆風報比物件</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + S</span></td><td class="desc">風報比統計報表（產生 CSV）</td></tr>
+</tbody>
+</table>
+
+<div class="section-title">04　Channel 與停利線</div>
+<table>
+<thead>
+<tr><th>熱鍵</th><th>功能說明</th></tr>
+</thead>
+<tbody>
+<tr><td class="key"><span>Ctrl + ↑</span></td><td class="desc">Channel 增加 1:1 上方停利線（或收斂三角停利線）</td></tr>
+<tr><td class="key"><span>Ctrl + ↓</span></td><td class="desc">Channel 增加 1:1 下方停利線（或收斂三角停利線）</td></tr>
+</tbody>
+</table>
+
+<div class="section-title">05　圖表同步與交易時段</div>
+<table>
+<thead>
+<tr><th>熱鍵</th><th>功能說明</th></tr>
+</thead>
+<tbody>
+<tr><td class="key"><span>Num 0</span></td><td class="desc">顯示歷史倉位</td></tr>
+<tr><td class="key"><span>S</span></td><td class="desc">圖表時間同步</td></tr>
+<tr><td class="key"><span>O</span></td><td class="desc">圖表物件繪製同步</td></tr>
+<tr><td class="key"><span>T</span></td><td class="desc">文字訊息功能</td></tr>
+<tr><td class="key"><span>A</span></td><td class="desc">顯示澳盤時段區塊</td></tr>
+<tr><td class="key"><span>J</span></td><td class="desc">顯示東京盤時段區塊</td></tr>
+<tr><td class="key"><span>E</span></td><td class="desc">顯示歐盤時段區塊</td></tr>
+<tr><td class="key"><span>U</span></td><td class="desc">顯示美盤時段區塊</td></tr>
+<tr><td class="key"><span>L</span></td><td class="desc">時段區塊分隔線</td></tr>
+</tbody>
+</table>
+
+<div class="section-title">06　進階操作與介面控制</div>
+<table>
+<thead>
+<tr><th>熱鍵</th><th>功能說明</th></tr>
+</thead>
+<tbody>
+<tr><td class="key"><span>Ctrl + Alt + H</span></td><td class="desc">隱藏除了選取的所有單一繪圖物件</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + T</span></td><td class="desc">大區塊 K 棒顯示切換</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + Y</span></td><td class="desc">大區塊 K 棒時間框架級別切換</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + L</span></td><td class="desc">載入已儲存歷史倉位資料</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + O</span></td><td class="desc">載入已存物件</td></tr>
+<tr><td class="key"><span>Ctrl + Alt + J</span></td><td class="desc">工具 UI 最小化切換</td></tr>
+</tbody>
+</table>
+
+<div class="footer">
+TradeUtil.ex4 · MT4 Trading Utility
+</div>
+
+</div>
+</body>
+</html>
